@@ -1,6 +1,7 @@
 import { hasHostedPermission, type HostedAccess } from "./hosted-access";
 import type { Permission } from "./permissions";
 import type { HostedTaskScope } from "@/platform/work/hosted-task-contract";
+import { scopeText } from "@/lib/scope-text";
 
 // Super admins can read periods that are not running yet or have ended; nothing else can be done in them.
 export function isReadOnlyScope(access: HostedAccess, scope: HostedTaskScope): boolean {
@@ -8,7 +9,7 @@ export function isReadOnlyScope(access: HostedAccess, scope: HostedTaskScope): b
 }
 
 export function scopeLabel(access: HostedAccess, scope: HostedTaskScope): string {
-  return `${scope.organizationCode} · ${scope.periodCode}${scope.divisionCode ? ` · ${scope.divisionCode}` : ""}${isReadOnlyScope(access, scope) ? " · Baca saja" : ""}`;
+  return `${scopeText(scope)}${isReadOnlyScope(access, scope) ? " · Baca saja" : ""}`;
 }
 
 // Invited members without the meeting permission can still open the Rapat page and see their internal meetings.

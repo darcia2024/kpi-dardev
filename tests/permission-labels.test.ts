@@ -13,7 +13,7 @@ test("every permission in the catalog has an Indonesian label", () => {
 
 test("only periods a super admin can merely read are labelled read-only", () => {
   const access = { superAdminScopes: [{ organizationCode: "KPI", periodCode: "CONTOH", divisionCode: null, operational: true }, { organizationCode: "KPI", periodCode: "2026_2027", divisionCode: null, operational: false }] } as unknown as HostedAccess;
-  assert.equal(scopeLabel(access, { organizationCode: "KPI", periodCode: "CONTOH", divisionCode: null }), "KPI · CONTOH");
-  assert.equal(scopeLabel(access, { organizationCode: "KPI", periodCode: "2026_2027", divisionCode: null }), "KPI · 2026_2027 · Baca saja");
+  assert.equal(scopeLabel(access, { organizationCode: "KPI", periodCode: "CONTOH", divisionCode: null }), "KPI · Periode contoh");
+  assert.equal(scopeLabel(access, { organizationCode: "KPI", periodCode: "2026_2027", divisionCode: null }), "KPI · Periode 2026–2027 · Baca saja");
   assert.equal(isReadOnlyScope({} as HostedAccess, { organizationCode: "KPI", periodCode: "2026_2027", divisionCode: null }), false);
 });

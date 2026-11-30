@@ -6,6 +6,7 @@ import {useCallback,useEffect,useRef,useState} from "react";
 import {z} from "zod";
 import {hostedCaseSchema,hostedCaseSummarySchema,type HostedCase} from "@/platform/intake/hosted-case-contract";
 import type {HostedTaskScope} from "@/platform/work/hosted-task-contract";
+import {scopeText} from "@/lib/scope-text";
 const statusLabel:Record<HostedCase['status'],string>={RECEIVED:"Diterima",TRIAGED:"Ditugaskan",IN_PROGRESS:"Ditindaklanjuti",IN_REVIEW:"Menunggu review",CLOSED:"Ditutup"};
 type Summary=z.infer<typeof hostedCaseSummarySchema>;
 export function HostedCaseWorkspace({scopes,accountId,templates}:{scopes:HostedTaskScope[];accountId:string;templates:CaseFormTemplate[]}):React.JSX.Element{
@@ -28,7 +29,7 @@ export function HostedCaseWorkspace({scopes,accountId,templates}:{scopes:HostedT
  const enabled=!!selected&&!busy&&note.trim().length>=3;
  const officer=selected?.ownerAccountId===accountId;
  return <div className="hosted-task-workspace">
-  <section className="portal-form-card"><label>Periode<select disabled={busy} value={scopeIndex} onChange={e=>setScopeIndex(Number(e.target.value))}>{scopes.map((s,i)=><option key={`${s.organizationCode}:${s.periodCode}`} value={i}>{s.organizationCode} · {s.periodCode}</option>)}</select></label><p>Isi kasus bersifat rahasia. Daftar hanya menampilkan laporan yang dapat Anda akses.</p></section>
+  <section className="portal-form-card"><label>Periode<select disabled={busy} value={scopeIndex} onChange={e=>setScopeIndex(Number(e.target.value))}>{scopes.map((s,i)=><option key={`${s.organizationCode}:${s.periodCode}`} value={i}>{scopeText(s)}</option>)}</select></label><p>Isi kasus bersifat rahasia. Daftar hanya menampilkan laporan yang dapat Anda akses.</p></section>
   {error?<p role="alert">{error}</p>:null}{notice?<p role="status">{notice}</p>:null}
   <section className="portal-form-card"><h2>Laporan dan pengaduan</h2>{loading?<p role="status">Membaca laporan…</p>:items.length?<ul className="hosted-task-list">{items.map(item=><li key={item.id}><button className="hosted-task-list__row" type="button" disabled={busy} onClick={()=>void open(item.id)}><span><strong>{item.subject}</strong><small>{item.kind} · {statusLabel[item.status]}</small></span><span>Buka detail</span></button></li>)}</ul>:<p>Belum ada laporan yang dapat Anda akses dalam periode ini.</p>}<button className="button button--quiet" type="button" disabled={busy||loading} onClick={()=>void reload()}>Muat ulang daftar</button></section>
   {selected?<section className="portal-form-card"><div className="intro-panel__topline"><button className="button button--quiet" type="button" disabled={busy} onClick={()=>void open(selected.id)}>Muat ulang detail</button></div><h2>{selected.subject}</h2><p className="hosted-meeting-text">{selected.description}</p><p>Kontak pelapor: {selected.contact||"Tidak diberikan"}</p>
