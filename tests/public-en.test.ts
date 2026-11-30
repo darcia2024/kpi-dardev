@@ -13,10 +13,12 @@ test("every division has an English translation", () => {
 });
 
 test("language switcher pairs pages in both directions", () => {
-  for (const [id, en] of [["/publik/divisi", "/en/divisions"], ["/publik/divisi/riset-analisis", "/en/divisions/riset-analisis"], ["/publik/layanan", "/en/services"], ["/publik/publikasi", "/en/publications"], ["/publik/publikasi/peran-kpi", "/en/publications/peran-kpi"], ["/publik/cari", "/en/search"]]) {
+  for (const [id, en] of [["/publik/divisi", "/en/divisions"], ["/publik/divisi/riset-analisis", "/en/divisions/riset-analisis"], ["/publik/layanan", "/en/services"], ["/publik/publikasi", "/en/publications"], ["/publik/cari", "/en/search"]]) {
     assert.equal(englishPathFor(id), en);
     assert.equal(indonesianPathFor(en), id);
   }
+  assert.equal(englishPathFor("/publik/publikasi/contoh-mengenal-peran-kpi"), "/en/publications", "articles have their own slug per language, so the list is the safe target");
+  assert.equal(indonesianPathFor("/en/publications/sample-what-kpi-does"), "/publik/publikasi");
   assert.equal(englishPathFor("/publik/pengaduan"), "/en", "pages without a translation go to the English home");
   assert.equal(indonesianPathFor("/en"), "/publik");
 });

@@ -53,14 +53,16 @@ export const servicesEn = [
 ] as const;
 
 // Pairs of Indonesian and English paths for the language switcher and hreflang.
+// Articles have their own slug in each language, so an article falls back to the other language's list;
+// the header swaps in the exact translation when the page declares one.
 export function englishPathFor(pathname: string): string {
   if (pathname.startsWith("/publik/divisi/")) return pathname.replace("/publik/divisi/", "/en/divisions/");
-  if (pathname.startsWith("/publik/publikasi/")) return pathname.replace("/publik/publikasi/", "/en/publications/");
+  if (pathname.startsWith("/publik/publikasi/")) return "/en/publications";
   return ({ "/publik/divisi": "/en/divisions", "/publik/layanan": "/en/services", "/publik/publikasi": "/en/publications", "/publik/cari": "/en/search" } as Record<string, string>)[pathname] ?? "/en";
 }
 
 export function indonesianPathFor(pathname: string): string {
   if (pathname.startsWith("/en/divisions/")) return pathname.replace("/en/divisions/", "/publik/divisi/");
-  if (pathname.startsWith("/en/publications/")) return pathname.replace("/en/publications/", "/publik/publikasi/");
+  if (pathname.startsWith("/en/publications/")) return "/publik/publikasi";
   return ({ "/en": "/publik", "/en/divisions": "/publik/divisi", "/en/services": "/publik/layanan", "/en/publications": "/publik/publikasi", "/en/search": "/publik/cari" } as Record<string, string>)[pathname] ?? "/";
 }

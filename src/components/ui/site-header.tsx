@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { IconArrowUpRight, IconMenu2, IconX, IconSearch } from "@tabler/icons-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { ViewModeToggle } from "@/components/ui/view-mode-toggle";
 import { englishPathFor, indonesianPathFor } from "@/lib/public-en";
@@ -17,7 +17,14 @@ export function SiteHeader(): React.JSX.Element | null {
   const publicLinks = english
     ? [["/en", "About KPI"], ["/en/divisions", "Divisions"], ["/en/publications", "Publications"], ["/en/services", "Services"]]
     : [["/", "Beranda"], ["/publik", "Tentang KPI"], ["/publik/divisi", "Divisi"], ["/publik/kegiatan", "Kegiatan"], ["/publik/publikasi", "Publikasi"], ["/publik/layanan", "Layanan"], ["/publik/pengaduan", "Pengaduan"]];
-  const otherLanguage = english ? { href: indonesianPathFor(pathname), label: "ID", title: "Baca dalam Bahasa Indonesia", lang: "id" } : { href: englishPathFor(pathname), label: "EN", title: "Read in English", lang: "en" };
+  const [translation, setTranslation] = useState<{ pathname: string; href: string } | null>(null);
+  useEffect(() => {
+    // An article names its translation in <link rel="alternate" hreflang>; use it when it exists.
+    const link = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${english ? "id" : "en"}"]`);
+    setTranslation(link ? { pathname, href: new URL(link.href).pathname } : null);
+  }, [pathname, english]);
+  const declared = translation?.pathname === pathname ? translation.href : null;
+  const otherLanguage = english ? { href: declared ?? indonesianPathFor(pathname), label: "ID", title: "Baca dalam Bahasa Indonesia", lang: "id" } : { href: declared ?? englishPathFor(pathname), label: "EN", title: "Read in English", lang: "en" };
 
   if (isPortal || pathname === "/pitch") return null;
 
