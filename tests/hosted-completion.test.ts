@@ -7,7 +7,7 @@ import type { PGlite } from "@electric-sql/pglite";
 
 // Runs on the full migration set, unlike the older module tests, so the rules decided on 4 November 2026 are covered with the SOP in force.
 async function database(): Promise<PGlite> {
-  const names = (await readdir(new URL("../supabase/migrations/", import.meta.url))).filter(n => /^2026100200(0[3-9]|1[0-9]|2[0-3])00|^2026100300|^20261005003100|^20261006003[23]00|^202611/.test(n)).sort();
+  const names = (await readdir(new URL("../supabase/migrations/", import.meta.url))).filter(n => /^2026100200(0[3-9]|1[0-9]|2[0-3])00|^2026100300|^20261005003100|^20261006003[23]00|^20261[12]/.test(n)).sort();
   return createHostedDatabase(names.map(n => `migrations/${n}`), []);
 }
 const { owner, reviewer, stranger, organization, period } = f;

@@ -66,6 +66,7 @@ Urutannya penting. Database dulu, baru kode. Kode lama tetap berjalan dengan dat
    - `supabase/migrations/20261104003600_access_request_completion.sql`
    - `supabase/migrations/20261104003700_meeting_asset_classification.sql`
    - `supabase/migrations/20261104003800_governance_names.sql`: nama pemegang akses di register F02 dan riwayat. Ditambahkan belakangan; jalankan kalau tiga di atas sudah terpasang.
+   - `supabase/migrations/20261201003900_division_names.sql` (1 Desember 2026): nama divisi asli di label penugasan portal. Tanpa ini portal tetap jalan, hanya menampilkan "Divisi" diikuti kodenya.
 4. **Push kode** supaya Vercel melakukan deploy.
 
 Data yang sudah ada tidak dihapus. Rapat lama menjadi Internal, sama seperti perlakuan sebelumnya. Dokumen lama tetap Rahasia, dan pengunggahnya kini bisa melihatnya.
@@ -78,6 +79,10 @@ Sudah diuji di database tiruan dengan seluruh migration dan di browser dengan da
 2. Pengurus: ajukan F01, setujui dengan akun lain, laksanakan dengan admin teknis, lalu periksa Hak akses saya. Coba juga menarik pengajuan.
 3. Rapat: buat rapat Terbatas, lalu pastikan peserta tanpa izin tidak bisa membukanya. Buat rapat Internal dan pastikan peserta undangan tanpa izin bisa konfirmasi hadir.
 4. Dokumen: unggah berkas Internal dan Rahasia, lalu lihat dari akun lain.
+
+### Akun uji per peran dan divisi
+
+`supabase/manual/uji-akun-per-divisi.sql` menyiapkan sebelas akun uji di periode CONTOH: Ketua, Sekretaris, Bendahara, serta Koordinator dan Anggota untuk Intelijen & Operasional, Riset & Analisis, Pencegahan & Edukasi, dan Media & Publikasi. Pengguna Auth dibuat dulu di Dashboard dengan kata sandi milik penguji; skrip hanya menghubungkannya. Izin di skrip adalah perkiraan untuk uji, bukan aturan resmi. Setelah selesai, jalankan `uji-akun-nonaktifkan.sql` dan hapus penggunanya di Dashboard.
 
 ## Yang dibutuhkan dari KPI sebelum dipakai resmi
 

@@ -9,7 +9,7 @@ export function isReadOnlyScope(access: HostedAccess, scope: HostedTaskScope): b
 }
 
 export function scopeLabel(access: HostedAccess, scope: HostedTaskScope): string {
-  return `${scopeText(scope)}${isReadOnlyScope(access, scope) ? " · Baca saja" : ""}`;
+  return `${scopeText(scope, undefined, access.divisions)}${isReadOnlyScope(access, scope) ? " · Baca saja" : ""}`;
 }
 
 // Invited members without the meeting permission can still open the Rapat page and see their internal meetings.
