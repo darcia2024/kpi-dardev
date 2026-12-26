@@ -33,6 +33,12 @@ jobs:
           body=$(curl -s --max-time 20 --retry 2 --retry-delay 10 "$SITE_URL/api/v1/health" || true)
           echo "/api/v1/health -> $body"
           echo "$body" | grep -q '"status":"ok"' || failed="$failed /api/v1/health"
+          # /api/v1/health does not touch the database. This read does, so a paused or broken Supabase
+          # project raises the alarm, and the request every 15 minutes keeps a free-plan project from
+          # being paused for inactivity.
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 10 "$SITE_URL/api/v1/public/intake-template?kind=SARAN" || echo 000)
+          echo "database read -> $code"
+          [ "$code" = "200" ] || failed="$failed database=$code"
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
           [ -z "$failed" ]
 
